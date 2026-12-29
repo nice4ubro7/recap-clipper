@@ -45,7 +45,8 @@ with tempfile.TemporaryDirectory() as t:
         assert (r["w"], r["h"], r["audio"]) == (1080, 1920, True) and 3 < r["dur"] < 8, r
         warna = render.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries",
                             "frame=color_space,color_range", "-of", "csv=p=0", t / f"out_{name}.mp4"]).stdout.split()
-        assert len(set(warna)) == 1, set(warna)
+        warna = {x.rstrip(",") for x in warna}  # sebagian versi ffprobe menambah koma di akhir
+        assert len(warna) == 1, warna
     render.ASSETS = asli
 
 # Sorotan hanya pada kata yang diminta; gambar gelap dicerahkan, gambar terang tidak.
