@@ -1,0 +1,3 @@
+{
+  "install": "bash .agents/skills/recap-clipper/scripts/setup_cloud.sh"
+}

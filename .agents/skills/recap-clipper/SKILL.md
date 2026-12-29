@@ -19,6 +19,11 @@ Suara AI memakai Fish Audio; teks narasi dikirim ke server mereka, jadi jangan m
 API key ada di `~/.fish_audio_key`. Jangan membaca isinya, menampilkannya, atau menulisnya ke plan/skrip. Jika render bilang
 key belum ada atau salah, minta user menyimpannya sendiri di file itu. Cadangan tanpa key: `"voice": "id-ID-ArdiNeural"`.
 
+**Di Linux/cloud**: pakai `python3` bila `python` tidak ada. Bila ada alat atau font yang kurang, jalankan `bash <SKILL>/scripts/setup_cloud.sh`.
+Key dibaca dari variabel `FISH_AUDIO_KEY`; jangan menampilkannya. Folder SFX/backsound yang kosong bukan kesalahan: lanjutkan tanpa itu dan beri tahu user.
+Bila YouTube menolak unduhan dari server ("confirm you're not a bot"), jangan mencoba mengakalinya. Minta user mengunduh potongannya di komputer sendiri
+lalu melampirkannya lewat Google Drive.
+
 ## 1. Input
 
 Buat folder kerja `klip/<nama-video>/`. Tanyakan hanya yang belum jelas: video mana dan berapa klip (default 3).

@@ -169,6 +169,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 render.FISH_URL = f"http://127.0.0.1:{srv.server_port}/"
 with tempfile.TemporaryDirectory() as t:
     render.FISH_KEY = Path(t) / "kunci"
+    render.os.environ.pop("FISH_AUDIO_KEY", None)
     for siap, teks, pesan in ((False, "halo", "belum ada"), (True, "tolak", "401")):
         if siap:
             render.FISH_KEY.write_text("tes\n", encoding="utf-8-sig")

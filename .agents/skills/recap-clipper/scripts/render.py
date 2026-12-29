@@ -1,5 +1,5 @@
 """Render satu klip recap dari plan.json. Format plan: lihat references/plan.md."""
-import asyncio, base64, hashlib, json, math, re, shutil, subprocess, sys, time
+import asyncio, base64, hashlib, json, math, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 import edge_tts
@@ -33,7 +33,10 @@ def probe(path):
 
 def font_file(name, fallback):
     own = ASSETS / "fonts" / name
-    return own if own.exists() else WINFONTS / fallback
+    found = own if own.exists() else WINFONTS / fallback
+    if not found.exists():
+        sys.exit(f"GAGAL: font {name} belum ada di {own.parent}. Di Linux/cloud jalankan scripts/setup_cloud.sh.")
+    return found
 
 
 # ---------- suara AI ----------
@@ -50,9 +53,10 @@ async def _edge(text, voice, rate, mp3):
 
 
 def _fish(text, voice, model, mp3):
-    if not FISH_KEY.exists():
-        sys.exit(f"GAGAL: API key Fish Audio belum ada. Simpan di {FISH_KEY} (satu baris).")
-    key = FISH_KEY.read_text(encoding="utf-8-sig").strip()
+    key = os.environ.get("FISH_AUDIO_KEY", "").strip()  # di cloud: Environment variables
+    if not key and not FISH_KEY.exists():
+        sys.exit(f"GAGAL: API key Fish Audio belum ada. Simpan di {FISH_KEY} (satu baris) atau variabel FISH_AUDIO_KEY.")
+    key = key or FISH_KEY.read_text(encoding="utf-8-sig").strip()
     r = requests.post(FISH_URL, headers={"Authorization": f"Bearer {key}", "model": model}, stream=True, timeout=(15, 120),
                       json={"text": text, "reference_id": voice, "format": "mp3"})
     if r.status_code in (400, 401, 402, 404, 422):  # mengulang tidak akan membantu
