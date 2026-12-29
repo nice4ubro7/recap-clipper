@@ -28,8 +28,8 @@ render.check_speech(0, {"type": "vo", "start": 10.5, "force": True}, spoken, 3)
 with tempfile.TemporaryDirectory() as t:
     t, asli = Path(t), render.ASSETS
     render.ASSETS = t / "assets"  # efek suara asli tidak ikut di repo
-    for d in ("fonts", "sfx"):
-        (render.ASSETS / d).mkdir(parents=True)
+    (render.ASSETS / "sfx").mkdir(parents=True)
+    render.shutil.copytree(asli / "fonts", render.ASSETS / "fonts")
     for n in ("boom", "whoosh", "pop"):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=600:d=0.2", str(render.ASSETS / "sfx" / f"{n}.wav")], check=True)
     for name, audio in (("a", ["-f", "lavfi", "-i", "sine=300:d=8"]), ("bisu", [])):
