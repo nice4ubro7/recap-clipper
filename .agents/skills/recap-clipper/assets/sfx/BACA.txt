@@ -1,0 +1,4 @@
+Taruh efek suara di sini, boleh ribuan dan boleh memakai subfolder.
+Paling baik: satu folder per emosi, mis. kaget/, gagal/, marah/, sedih/, ketawa/, gerakan/, dengan nama file yang menjelaskan bunyinya.
+katalog.csv (bisa dibuka di Excel) = catatan kapan sebuah efek dipakai. Tidak perlu diisi semua; cukup untuk efek favorit.
+indeks.json dibuat otomatis, abaikan saja.

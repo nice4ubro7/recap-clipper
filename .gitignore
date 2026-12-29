@@ -1,0 +1,14 @@
+# video sumber, hasil, dan referensi: besar dan milik kreatornya
+/Refrence/
+/contoh-hasil/
+/klip/
+
+# lagu, efek suara, meme, dan font: milik orang lain, taruh sendiri di komputer masing-masing
+.agents/skills/recap-clipper/assets/**
+!.agents/skills/recap-clipper/assets/**/
+!.agents/skills/recap-clipper/assets/**/BACA.txt
+!.agents/skills/recap-clipper/assets/sfx/katalog.csv
+
+__pycache__/
+.fish_audio_key
+.env
