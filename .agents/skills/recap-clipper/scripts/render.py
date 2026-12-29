@@ -93,10 +93,13 @@ def speed_up(src, t0, dur, words, speed, out):
     part = min(1, need / total) if total else 0
     cuts = [(a, a + (b - a) * part) for a, b in pauses]
     tempo = (dur - total * part) / (dur / speed)
-    keep = "+".join(f"between(t,{a:.4f},{b:.4f})" for a, b in cuts) or "0"
-    run(["ffmpeg", "-v", "error", "-y", "-ss", t0, "-t", dur, "-i", src, "-af",
-         f"aresample=48000,asetnsamples=48,aselect='not({keep})',asetpts=N/SR/TB,"
-         f"rubberband=tempo={tempo:.5f}:pitch=0.97:formant=preserved", out])
+    # atrim + concat, bukan aselect: hasil aselect berbeda antarversi ffmpeg dan membuat subtitle meleset
+    edges = [0, *(x for cut in cuts for x in cut), dur]
+    keep = [(a, b) for a, b in zip(edges[::2], edges[1::2]) if b - a > 0.001]
+    graph = "".join(f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,aresample=48000[k{i}];" for i, (a, b) in enumerate(keep))
+    graph += "".join(f"[k{i}]" for i in range(len(keep)))
+    graph += f"concat=n={len(keep)}:v=0:a=1,rubberband=tempo={tempo:.5f}:pitch=0.97:formant=preserved[a]"
+    run(["ffmpeg", "-v", "error", "-y", "-ss", t0, "-t", dur, "-i", src, "-filter_complex", graph, "-map", "[a]", out])
 
     def at(t):
         return (t - sum(min(max(t - a, 0), b - a) for a, b in cuts)) / tempo
